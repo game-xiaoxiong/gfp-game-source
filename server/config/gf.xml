@@ -1,0 +1,17 @@
+﻿<root release="1" version="2011.03.09.19" serverVersion="20150515">
+  <url>
+    <dll>config/dll.xml?1479451830</dll>
+    <server>version/Server.xml?1497599738</server>
+    <word>res/xml/word.xml?1479444376</word>
+    <serverName>res/xml/servername.xml?1479444376</serverName>
+    <loadLoading>res/login/loading.swf?1479450363</loadLoading>
+    <firstLoading>res/ui/first_loading.swf?1494522594</firstLoading>
+    <login>res/login/Login.swf?1479450363</login>
+    <register>res/login/LoingRegister.swf?1497600033</register>
+    <firstPage>res/login/firstPage.swf?1494522595</firstPage>
+    <equip>res/xml/equip.xml?1497236155</equip>
+    <a0>res/login/a0.swf?1485278584</a0>
+    <a1>res/login/a1.swf?1485278584</a1>
+    <registerService>http://account-co.61.com/index.php</registerService>
+  </url>
+</root>

@@ -1,0 +1,60 @@
+package com.mmc.styles.mee
+{
+   public class MenuBarStyle extends UIComponentStyle
+   {
+      
+      public function MenuBarStyle()
+      {
+         super();
+         setStyle("focusRectSkin",null);
+         setStyle("focusRectPadding",0);
+         setStyle("xOffset",0);
+         setStyle("yOffset",0);
+         setStyle("menu-skin",Menu_skin);
+         setStyle("menu-disabledAlpha",0);
+         setStyle("menu-contentPadding",0);
+         setStyle("menu-leftMargin",0);
+         setStyle("menu-rightMargin",0);
+         setStyle("menu-topMargin",0);
+         setStyle("menu-bottomMargin",0);
+         setStyle("menu-xOffset",0);
+         setStyle("menu-yOffset",0);
+         setStyle("menu-scrollBar-downArrow-disabledSkin",ScrollBar_arrowDown_disabledSkin);
+         setStyle("menu-scrollBar-downArrow-downSkin",ScrollBar_arrowDown_downSkin);
+         setStyle("menu-scrollBar-downArrow-overSkin",ScrollBar_arrowDown_overSkin);
+         setStyle("menu-scrollBar-downArrow-upSkin",ScrollBar_arrowDown_upSkin);
+         setStyle("menu-scrollBar-upArrow-disabledSkin",ScrollBar_arrowUp_disabledSkin);
+         setStyle("menu-scrollBar-upArrow-downSkin",ScrollBar_arrowUp_downSkin);
+         setStyle("menu-scrollBar-upArrow-overSkin",ScrollBar_arrowUp_overSkin);
+         setStyle("menu-scrollBar-upArrow-upSkin",ScrollBar_arrowUp_upSkin);
+         setStyle("menu-scrollBar-thumb-disabledSkin",ScrollBar_thumb_upSkin);
+         setStyle("menu-scrollBar-thumb-downSkin",ScrollBar_thumb_downSkin);
+         setStyle("menu-scrollBar-thumb-overSkin",ScrollBar_thumb_overSkin);
+         setStyle("menu-scrollBar-thumb-upSkin",ScrollBar_thumb_upSkin);
+         setStyle("menu-scrollBar-thumb-icon",ScrollBar_thumb_icon);
+         setStyle("menu-scrollBar-track-disabledSkin",ScrollBar_track_skin);
+         setStyle("menu-scrollBar-track-downSkin",ScrollBar_track_skin);
+         setStyle("menu-scrollBar-track-overSkin",ScrollBar_track_skin);
+         setStyle("menu-scrollBar-track-upSkin",ScrollBar_track_skin);
+         setStyle("menuButtonRow-skin",MenuBar_background);
+         setStyle("menuButtonRow-menuButton-upSkin",MenuButton_upSkin);
+         setStyle("menuButtonRow-menuButton-downSkin",MenuButton_downSkin);
+         setStyle("menuButtonRow-menuButton-overSkin",MenuButton_overSkin);
+         setStyle("menuButtonRow-menuButton-disabledSkin",MenuButton_disabledSkin);
+         setStyle("menuButtonRow-menuButton-selectedDisabledSkin",MenuButton_selectedDisabledSkin);
+         setStyle("menuButtonRow-menuButton-selectedUpSkin",MenuButton_selectedUpSkin);
+         setStyle("menuButtonRow-menuButton-selectedDownSkin",MenuButton_selectedUpSkin);
+         setStyle("menuButtonRow-menuButton-selectedOverSkin",MenuButton_selectedUpSkin);
+         setStyle("menuButtonRow-menuButton-icon",null);
+         setStyle("menuButtonRow-menuButton-left_upSkin",MenuButtonLeft_upSkin);
+         setStyle("menuButtonRow-menuButton-left_overSkin",MenuButtonLeft_overSkin);
+         setStyle("menuButtonRow-menuButton-left_downSkin",MenuButtonLeft_downSkin);
+         setStyle("menuButtonRow-menuButton-right_upSkin",MenuButtonRight_upSkin);
+         setStyle("menuButtonRow-menuButton-right_overSkin",MenuButtonRight_overSkin);
+         setStyle("menuButtonRow-menuButton-right_downSkin",MenuButtonRight_downSkin);
+         setStyle("menuButtonRow-menuButton-textPadding",10);
+         setStyle("menuButtonRow-menuButton-verticalTextPadding",2);
+      }
+   }
+}
+

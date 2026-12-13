@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>功夫派 · 重制版（AS3）</title>
+  <style>
+    * { margin: 0; padding: 0; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #000; }
+    #stage { width: 960px; height: 600px; }
+  </style>
+</head>
+<body>
+  <!-- 重制版 AS3 客户端（client/src -> client/build/Main.swf） -->
+  <!-- 数据从 /offline/data/*.json 加载（服务端映射到 shared/data 单一真理源） -->
+  <!-- URL 查询串透传为 flashvars： -->
+  <!--   默认（无参数）         -> 本地 SharedObject 模式（独立运行） -->
+  <!--   ?server=1&uid=1        -> M3 服务端权威模式（从 /api/state 拉取状态） -->
+  <!--   ?demo=1                -> 自动演示任务链 -->
+  <!--   ?autoslot=N / ?autocreate=R -> 测试钩子 -->
+  <div id="stage"></div>
+  <script>
+    (function () {
+      var fv = location.search ? location.search.substring(1) : "";
+      var safe = fv.replace(/"/g, "");
+      var html =
+        '<object id="gf" type="application/x-shockwave-flash" data="/offline/build/Main.swf" width="960" height="600">' +
+        '<param name="movie" value="/offline/build/Main.swf">' +
+        '<param name="flashvars" value="' + safe + '">' +
+        '<param name="allowScriptAccess" value="always">' +
+        '<param name="wmode" value="direct">' +
+        '<param name="bgcolor" value="#000000">' +
+        '</object>';
+      document.getElementById("stage").innerHTML = html;
+    })();
+    window.__diag = function () {
+      var a = [].slice.call(arguments);
+      console.log("[DIAG]", a.join(" "));
+    };
+    window.addEventListener("error", function (e) { console.log("[PAGEERR]", e.message); });
+  </script>
+</body>
+</html>

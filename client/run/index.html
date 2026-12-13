@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  html,body{margin:0;padding:0;background:#111;overflow:hidden;height:100%;}
+  #swf{display:block;}
+</style>
+</head>
+<body>
+<script>
+  // Flash trace/日志桥（供 main.js 轮询）
+  window.__gfp = [];
+  window.gfpLog = function(m){ try { window.__gfp.push((new Date()).toISOString() + ' ' + m); if (window.__gfp.length>200) window.__gfp.shift(); } catch(e){} };
+</script>
+<embed id="swf" src="/offline/build/Main.swf" width="1000" height="660"
+  type="application/x-shockwave-flash" pluginspage="" swliveconnect="true"
+  allowscriptaccess="always" allowfullscreen="false" bgcolor="#111111"
+  flashvars="autocreate=4"/>
+<script>
+  // 若 Flash 插件未加载，显示提示
+  setTimeout(function(){
+    var e=document.getElementById('swf');
+    // 检查 flash 是否已初始化（通过 ExternalInterface 或事件）——这里仅保守提示
+  },3000);
+</script>
+</body>
+</html>

@@ -1,0 +1,63 @@
+# =============================================================================
+# 功夫派离线版 · .gitignore
+# 原则：只提交源码/数据/配置/工具/文档；排除构建产物、大型二进制资源、缓存、
+#       运行时存档、日志、本地 IDE 配置。缺失的游戏资源由 server.js 从 CDN 自动代理补全。
+# =============================================================================
+
+# ---------- 构建产物 / 打包文件 ----------
+client/build/
+server/build-live/
+*.swf
+
+# ---------- 大型二进制资源（运行时由 server.js 代理/缓存生成） ----------
+server/swf/
+server/patch/
+server/unpacked/
+server/config/cdn-cache/
+
+# ---------- 服务端运行时状态存档（自动生成，带默认回退） ----------
+server/growth.json
+server/inventory.json
+server/role.json
+server/daily_state.json
+server/summon.json
+server/taskstate.json
+*.play-backup
+shared/state/
+
+# ---------- 提取 / 临时产物 ----------
+core-dump.txt
+protocol-diff.csv
+*.tmp
+*.bak
+*~
+
+# ---------- 日志 / 输出 ----------
+*.log
+*.err
+run.out
+server/stderr.log
+server/stdout.log
+
+# ---------- 本地 IDE / 编辑器配置 ----------
+.idea/
+.openidea/
+.vscode/
+.fleet/
+.history/
+*.iml
+*.suo
+*.user
+*.userprefs
+*.sublime-workspace
+
+# ---------- Node ----------
+node_modules/
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---------- 操作系统 ----------
+.DS_Store
+Thumbs.db
+desktop.ini

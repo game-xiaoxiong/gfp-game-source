@@ -1,0 +1,7 @@
+{
+  "defaultStubPort": 8001,
+  "defaultHttpPort": 8000,
+  "cdn": "http://gf.61.com",
+  "logLevel": "info",
+  "logFile": "server.log"
+}
