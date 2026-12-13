@@ -1,4 +1,4 @@
-                                                                                       {
+{
  "100001": {
   "id": 100001,
   "name": "木棍",
@@ -27,7 +27,7 @@
   "price": 880,
   "sellPrice": 440,
   "quality": 1,
-  "atk": "21 23",            
+  "atk": "21 23",
   "def": "0",
   "strength": 0,
   "agility": 0,

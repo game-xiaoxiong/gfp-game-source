@@ -27,6 +27,11 @@ const serverMod = require('./server');
 // ---- Flash PPAPI ----
 function findFlash() {
   const cands = [
+    // 当前宿主位置（原 maiyatang/ElectronHost 已迁移到 loc-sj/host）
+    'V:/labubu/game/loc-sj/host/flash/pepflashplayer.dll',
+    path.resolve(__dirname, '..', '..', 'loc-sj', 'host', 'flash', 'pepflashplayer.dll'),
+    // 旧位置（兼容保留）
+    path.resolve(__dirname, '..', '..', 'maiyatang', 'ElectronHost', 'resources', 'flash', 'pepflashplayer.dll'),
     'E:/labubu/game/maiyatang/ElectronHost/resources/flash/pepflashplayer.dll',
     'E:/labubu/game/maiyatang/ElectronHost/build/小螺蛳粉自动机-win32-ia32/resources/flash/pepflashplayer.dll'
   ];
@@ -46,11 +51,12 @@ function flashVer(p) {
 }
 
 let win = null;
-app.commandLine.appendSwitch('ppapi-flash-path', findFlash());
+const FLASH = findFlash();
+if (FLASH) app.commandLine.appendSwitch('ppapi-flash-path', FLASH);
 app.commandLine.appendSwitch('enable-logging', 'stderr');
 app.commandLine.appendSwitch('log-file', path.join(__dirname, 'chrome.log'));
 app.commandLine.appendSwitch('v', '1');
-const v = flashVer(findFlash());
+const v = FLASH ? flashVer(FLASH) : null;
 if (v) app.commandLine.appendSwitch('ppapi-flash-version', v);
 
 function shot(name) {
@@ -129,7 +135,7 @@ function startControlApi() {
 
 app.whenReady().then(async () => {
   const stubInfo = await stub.startStub(0);
-  const httpPort = await serverMod.start(stubInfo.port);
+  const httpPort = await serverMod.start(stubInfo.port, 0);
   console.log('[gfp-live] stub=' + stubInfo.port + ' http=' + httpPort);
 
   win = new BrowserWindow({

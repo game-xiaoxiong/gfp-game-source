@@ -850,14 +850,44 @@ wrapTaskCmd(2211, (tid) => {
 const MAINLINE_NEXT = { 523: 8 };
 function taskNextOf(tid) {
   const lv = gameproto.getRoleGrowth().lv;
-  let next = taskChildren(tid);
-  if (!next.length && MAINLINE_NEXT[tid]) next = [MAINLINE_NEXT[tid]];
-  // 任务完成时经验在 handler 里才结算，mutate 阶段等级还是旧值；放宽到 lv+2（与单次升级封顶一致），
-  // 避免“刚完成高级任务、等级还没涨”时把下一环任务过滤掉导致主线断链。
-  return next.filter((child) => {
+  // OFFLINE-PATCH(真人实测-任务链断裂)：任务配置里真正的续接指针是 nextAccept，而不是 parent.fixed。
+  // 旧逻辑只按 parent.fixed 反查子任务，当子任务恰好“提前完成”（如 8 在 6/350 之前就被完成）时，
+  // 350 完成 -> 唯一子任务 8 已完成 -> 过滤后为空 -> 主线断链（玩家卡在“完成一个任务后无法继续”）。
+  // 现改为：优先沿 nextAccept 链向后走，跳过所有“已完成”的环节，取第一个未完成且等级够的任务；
+  // 若该任务本身没有 nextAccept，再退回 parent.fixed 反查 + MAINLINE_NEXT 兜底。
+  const out = [];
+  const seen = new Set();
+  const pushIfOk = (child) => {
+    if (!child || seen.has(child) || taskState.completed.includes(child)) return;
+    seen.add(child);
     const conf = taskConf(child);
-    return conf && (!conf.roleLevel || conf.roleLevel <= lv + 2) && !taskState.completed.includes(child);
-  });
+    // 任务完成时经验在 handler 里才结算，mutate 阶段等级还是旧值；放宽到 lv+2，避免刚升级时误过滤。
+    if (conf && (!conf.roleLevel || conf.roleLevel <= lv + 2)) out.push(child);
+  };
+  // 1) 沿 nextAccept 链向后跳，跳过已完成任务，直到找到第一个未完成的
+  let cur = tid;
+  const guard = new Set();
+  while (cur && taskConf(cur) && !guard.has(cur)) {
+    guard.add(cur);
+    const nx = taskConf(cur).nextAccept;
+    if (!nx) break;
+    if (!taskState.completed.includes(nx)) { pushIfOk(nx); break; }
+    cur = nx; // nx 已完成，继续沿它的 nextAccept 向后走
+  }
+  // 2) 若 nextAccept 链没产出，退回 parent.fixed 反查子任务
+  if (!out.length) for (const child of taskChildren(tid)) pushIfOk(child);
+  // 3) 最后用 MAINLINE_NEXT 显式兜底（新手引导末端 523 -> 主线 8）；
+  //    若 8 已完成，继续沿 8 的 nextAccept 向后跳（8->9...），避免又卡在“已完成子任务”。
+  if (!out.length && MAINLINE_NEXT[tid]) {
+    let m = MAINLINE_NEXT[tid];
+    const g2 = new Set();
+    while (m && taskConf(m) && !g2.has(m)) {
+      g2.add(m);
+      if (!taskState.completed.includes(m)) { pushIfOk(m); break; }
+      m = taskConf(m).nextAccept;
+    }
+  }
+  return out;
 }
 
 function markTaskCompleted(tid, source) {
@@ -870,6 +900,24 @@ function markTaskCompleted(tid, source) {
   saveTaskState();
   log('TASK ' + tid + ' completed by ' + source + ' -> ' + JSON.stringify(taskState));
 }
+
+// OFFLINE-PATCH(真人实测-任务链自愈)：启动时若没有任何“进行中”任务（例如旧存档里 350 完成时
+// 子任务 8 已提前完成，导致 350→8 死路、accepted 为空），从最近完成的任务沿 nextAccept 链
+// 跳过已完成环节，自动接上第一个未完成的下一环，避免玩家卡在“完成一个任务后无法继续”。
+(function healTaskChain() {
+  const acc = (taskState.accepted || []).filter((t) => !taskState.completed.includes(t));
+  if (acc.length) return;
+  for (let i = taskState.completed.length - 1; i >= 0; i--) {
+    const tid = taskState.completed[i];
+    const next = taskNextOf(tid).filter((t) => !taskState.completed.includes(t) && !(taskState.accepted || []).includes(t));
+    if (next.length) {
+      taskState.accepted = (taskState.accepted || []).concat(next);
+      saveTaskState();
+      log('HEAL task chain: after ' + tid + ' -> accepted ' + JSON.stringify(next));
+      return;
+    }
+  }
+})();
 
 function applyBattleDamage(userID, requestedDamage, skillID, targetID) {
   const push = [];

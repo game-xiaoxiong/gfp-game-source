@@ -52,7 +52,7 @@ eq('after6 money', s.money, 1041);
 eq('after6 level', s.level, 3);
 eq('after6 exp', s.exp, 1500);
 eq('after6 badge consumed', gs.itemCount(s, 1500063), 0);
-// 7: 需要琥珀
+// 7: 需要琥珀(100611), 奖励也含琥珀(100611/200611/300611/400611 give_type=1) + 琥珀之力 give_type=2
 eq('canAccept(7) after 6', te.canAccept(s, 7, '10003'), true);
 eq('accept 7', te.accept(s, 7).ok, true);
 gs.addItem(s, 100611, 1);
@@ -61,7 +61,12 @@ eq('complete 7 ok', r7.ok, true);
 eq('final money', s.money, 2247);
 eq('final level', s.level, 3);
 eq('final exp', s.exp, 2500);
-eq('final amber consumed', gs.itemCount(s, 100611), 0);
+// 任务需求消耗 1 个 100611(give_type=2)，奖励给 1 个 100611(give_type=1) -> 净变化 0，初始 1 仍在
+eq('final amber (100611) count', gs.itemCount(s, 100611), 1);
+// 奖励额外给了 200611/300611/400611
+eq('final amber (200611) count', gs.itemCount(s, 200611), 1);
+eq('final amber (300611) count', gs.itemCount(s, 300611), 1);
+eq('final amber (400611) count', gs.itemCount(s, 400611), 1);
 
 console.log('== taskengine snapshot ==');
 const snap = te.snapshot(s);

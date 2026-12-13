@@ -189,6 +189,14 @@ function handle(req, res) {
     });
     return;
   }
+  // 健康检查（供外部探测/启动脚本使用）
+  if (u === '/health') {
+    res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store', 'access-control-allow-origin': '*' });
+    res.end(JSON.stringify({ ok: true, stub: STUB_PORT, http: HTTPPORT }));
+    return;
+  }
+  // 浏览器 favicon 请求：静默 204，避免 404 噪声
+  if (u === '/favicon.ico') { res.writeHead(204); res.end(); return; }
   if (u === '/' || u === '/game.html') { serveFile(res, req, GAME_HTML); return; }
   if (u === '/version/Server.xml' || u === '/Server.xml') {
     const xml = buildRewrittenServerXml().replace(/__HTTPPORT__/g, String(HTTPPORT));
